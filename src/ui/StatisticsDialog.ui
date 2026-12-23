@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>StatisticsDialog</class>
+ <widget class="QDialog" name="StatisticsDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>980</width><height>700</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>История результатов</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <widget class="QGroupBox" name="groupFilter">
+     <property name="title"><string>Критерии поиска</string></property>
+     <layout class="QGridLayout" name="filterGrid">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelUser"><property name="text"><string>Пользователь:</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="comboUser"/>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="labelLanguage"><property name="text"><string>Язык:</string></property></widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QComboBox" name="comboLanguage"/>
+      </item>
+      <item row="0" column="4">
+       <widget class="QLabel" name="labelFrom"><property name="text"><string>Период с:</string></property></widget>
+      </item>
+      <item row="0" column="5">
+       <widget class="QDateEdit" name="dateFrom"><property name="calendarPopup"><bool>true</bool></property></widget>
+      </item>
+      <item row="0" column="6">
+       <widget class="QLabel" name="labelTo"><property name="text"><string>по:</string></property></widget>
+      </item>
+      <item row="0" column="7">
+       <widget class="QDateEdit" name="dateTo"><property name="calendarPopup"><bool>true</bool></property></widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelMinWpm"><property name="text"><string>Скорость от, WPM:</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QDoubleSpinBox" name="spinMinWpm">
+        <property name="decimals"><number>1</number></property>
+        <property name="maximum"><double>300.000000000000000</double></property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="labelMinAccuracy"><property name="text"><string>Точность от, %:</string></property></widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QDoubleSpinBox" name="spinMinAccuracy">
+        <property name="decimals"><number>1</number></property>
+        <property name="maximum"><double>100.000000000000000</double></property>
+       </widget>
+      </item>
+      <item row="1" column="7">
+       <widget class="QPushButton" name="buttonSearch">
+        <property name="text"><string>Найти</string></property>
+        <property name="default"><bool>true</bool></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="table">
+     <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <property name="selectionMode"><enum>QAbstractItemView::ExtendedSelection</enum></property>
+     <property name="alternatingRowColors"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelSummary"><property name="text"><string/></property></widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelChart">
+     <property name="minimumSize"><size><width>0</width><height>200</height></size></property>
+     <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonsLayout">
+     <item>
+      <widget class="QPushButton" name="buttonDelete"><property name="text"><string>Удалить выбранные</string></property></widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="buttonUndo"><property name="text"><string>Отменить</string></property></widget>
+     </item>
+     <item>
+      <spacer name="buttonsSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="buttonExport"><property name="text"><string>Экспорт в CSV…</string></property></widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="buttonClose"><property name="text"><string>Закрыть</string></property></widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonClose</sender>
+   <signal>clicked()</signal>
+   <receiver>StatisticsDialog</receiver>
+   <slot>accept()</slot>
+  </connection>
+ </connections>
+</ui>

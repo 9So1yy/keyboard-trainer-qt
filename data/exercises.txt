@@ -1,0 +1,31 @@
+# id;type;language;title;level;authorId;...
+1;lesson;ru;Повседневные истории;1;0;фываолдж;80;95
+2;lesson;fr;Au village;1;0;qsdfjklm;80;95
+3;text;en;Short story;3;2;texts/en_003.txt
+4;sprint;ru;Спринт 60 с;4;0;texts/ru_004.txt;60;35
+5;adaptive;fr;Mes erreurs;3;0;;150;90;5
+6;lesson;en;An afternoon;1;0;asdfghjkl;80;95
+7;lesson;en;By the river;2;0;qwertyuiop;200;95
+8;lesson;en;A walk;2;0;zxcvbnm,.;200;95
+9;lesson;en;Everyday stories;4;0;abcdefghijklmnopqrstuvwxyz;300;93
+10;lesson;en;Digits;5;0;1234567890;150;90
+11;sprint;en;Sprint 60 s;4;0;texts/en_011.txt;60;30
+12;adaptive;en;My mistakes;3;0;;150;90;5
+13;text;en;Proverbs;2;0;texts/en_013.txt
+14;lesson;ru;Окно в сад;2;0;йцукенгшщзхъ;200;95
+15;lesson;ru;В дороге;2;0;ячсмитьбю.;200;95
+16;lesson;ru;Длинная прогулка;4;0;йцукенгшщзхъфывапролджэячсмитьбюё;300;93
+17;text;ru;Осенний парк;3;0;texts/ru_017.txt
+18;text;ru;Пословицы;2;0;texts/ru_018.txt
+19;sprint;ru;Спринт 30 с;3;0;texts/ru_019.txt;30;25
+20;adaptive;ru;Мои ошибки;3;0;;150;90;5
+21;lesson;fr;Après la pluie;2;0;azertyuiop;200;95
+22;lesson;fr;La promenade;2;0;wxcvbn,\;:!;200;95
+23;lesson;fr;Accents : é è à ç ù;3;0;éèàçùeai;200;92
+24;lesson;fr;Accents circonflexes;4;0;êâîôûëe;150;90
+25;text;fr;Le petit café;3;2;texts/fr_025.txt
+26;sprint;fr;Sprint 60 s;4;0;texts/fr_026.txt;60;25
+27;text;ru;Первая строка;1;0;texts/ru_027.txt
+28;text;en;First line;1;0;texts/en_028.txt
+29;text;fr;Première ligne;1;0;texts/fr_029.txt
+30;sprint;fr;Défi de 30 secondes;3;0;texts/fr_030.txt;30;20

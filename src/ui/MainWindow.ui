@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1180</width><height>760</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Клавиатурный тренажёр</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="centralLayout">
+    <item>
+     <layout class="QVBoxLayout" name="leftLayout">
+      <item>
+       <widget class="QLabel" name="labelExercises">
+        <property name="text"><string>&lt;b&gt;Упражнения&lt;/b&gt;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QListWidget" name="exerciseList">
+        <property name="minimumSize"><size><width>260</width><height>0</height></size></property>
+        <property name="maximumSize"><size><width>340</width><height>16777215</height></size></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelExerciseInfo">
+        <property name="text"><string/></property>
+        <property name="wordWrap"><bool>true</bool></property>
+        <property name="maximumSize"><size><width>340</width><height>16777215</height></size></property>
+        <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+        <property name="minimumSize"><size><width>0</width><height>110</height></size></property>
+        <property name="alignment"><set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set></property>
+        <property name="margin"><number>6</number></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QVBoxLayout" name="rightLayout">
+      <item>
+       <widget class="QLabel" name="labelTitle">
+        <property name="text"><string>Тренировка не начата</string></property>
+        <property name="styleSheet"><string notr="true">font-size: 15pt; font-weight: 600;</string></property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="metricsLayout">
+        <item>
+         <widget class="QLabel" name="labelCpm"><property name="text"><string>CPM: 0</string></property></widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelWpm"><property name="text"><string>WPM: 0</string></property></widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelAccuracy"><property name="text"><string>Точность: 100 %</string></property></widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="labelTime"><property name="text"><string>Время: 0:00</string></property></widget>
+        </item>
+        <item>
+         <widget class="QProgressBar" name="progressBar">
+          <property name="value"><number>0</number></property>
+          <property name="format"><string>%p %</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="TypingWidget" name="typingWidget" native="true"/>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelHint">
+        <property name="text"><string/></property>
+        <property name="styleSheet"><string notr="true">color: #555b66;</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="VirtualKeyboardWidget" name="keyboardWidget" native="true"/>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry"><rect><x>0</x><y>0</y><width>1180</width><height>22</height></rect></property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title"><string>&amp;Файл</string></property>
+    <addaction name="actionSwitchProfile"/>
+    <addaction name="actionExportCsv"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuEdit">
+    <property name="title"><string>&amp;Правка</string></property>
+    <addaction name="actionUndo"/>
+    <addaction name="actionRedo"/>
+   </widget>
+   <widget class="QMenu" name="menuTraining">
+    <property name="title"><string>&amp;Тренировка</string></property>
+    <widget class="QMenu" name="menuLanguage">
+     <property name="title"><string>Язык</string></property>
+     <addaction name="actionLangEn"/>
+     <addaction name="actionLangRu"/>
+     <addaction name="actionLangFr"/>
+    </widget>
+    <addaction name="actionStart"/>
+    <addaction name="actionPause"/>
+    <addaction name="actionFinish"/>
+    <addaction name="separator"/>
+    <addaction name="menuLanguage"/>
+    <addaction name="separator"/>
+    <addaction name="actionFingerZones"/>
+    <addaction name="actionFontBigger"/>
+    <addaction name="actionFontSmaller"/>
+   </widget>
+   <widget class="QMenu" name="menuExercises">
+    <property name="title"><string>&amp;Упражнения</string></property>
+    <addaction name="actionAddExercise"/>
+    <addaction name="actionEditExercise"/>
+    <addaction name="actionRemoveExercise"/>
+   </widget>
+   <widget class="QMenu" name="menuStatistics">
+    <property name="title"><string>&amp;Статистика</string></property>
+    <addaction name="actionStatistics"/>
+    <addaction name="actionProblemChars"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title"><string>С&amp;правка</string></property>
+    <addaction name="actionMethod"/>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuEdit"/>
+   <addaction name="menuTraining"/>
+   <addaction name="menuExercises"/>
+   <addaction name="menuStatistics"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <property name="windowTitle"><string>Панель инструментов</string></property>
+   <property name="movable"><bool>false</bool></property>
+   <property name="toolButtonStyle"><enum>Qt::ToolButtonTextOnly</enum></property>
+   <attribute name="toolBarArea"><enum>TopToolBarArea</enum></attribute>
+   <attribute name="toolBarBreak"><bool>false</bool></attribute>
+   <addaction name="actionStart"/>
+   <addaction name="actionPause"/>
+   <addaction name="actionFinish"/>
+   <addaction name="separator"/>
+   <addaction name="actionUndo"/>
+   <addaction name="actionRedo"/>
+   <addaction name="separator"/>
+   <addaction name="actionStatistics"/>
+   <addaction name="actionSwitchProfile"/>
+   <addaction name="separator"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionSwitchProfile">
+   <property name="text"><string>Сменить профиль…</string></property>
+   <property name="shortcut"><string>Ctrl+P</string></property>
+  </action>
+  <action name="actionExportCsv">
+   <property name="text"><string>Экспорт результатов в CSV…</string></property>
+   <property name="shortcut"><string>Ctrl+E</string></property>
+  </action>
+  <action name="actionExit">
+   <property name="text"><string>Выход</string></property>
+   <property name="shortcut"><string>Ctrl+Q</string></property>
+  </action>
+  <action name="actionUndo">
+   <property name="text"><string>Отменить</string></property>
+   <property name="shortcut"><string>Ctrl+Z</string></property>
+  </action>
+  <action name="actionRedo">
+   <property name="text"><string>Повторить</string></property>
+   <property name="shortcut"><string>Ctrl+Y</string></property>
+  </action>
+  <action name="actionStart">
+   <property name="text"><string>Начать</string></property>
+   <property name="shortcut"><string>F5</string></property>
+  </action>
+  <action name="actionPause">
+   <property name="text"><string>Пауза</string></property>
+   <property name="toolTip"><string>Пауза / продолжить (Esc)</string></property>
+   <property name="shortcut"><string>F6</string></property>
+  </action>
+  <action name="actionFinish">
+   <property name="text"><string>Завершить</string></property>
+   <property name="shortcut"><string>F8</string></property>
+  </action>
+  <action name="actionLangEn">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="text"><string>Английский (QWERTY)</string></property>
+  </action>
+  <action name="actionLangRu">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="text"><string>Русский (ЙЦУКЕН)</string></property>
+  </action>
+  <action name="actionLangFr">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="text"><string>Французский (AZERTY)</string></property>
+  </action>
+  <action name="actionFingerZones">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="checked"><bool>true</bool></property>
+   <property name="text"><string>Цветовые зоны пальцев</string></property>
+  </action>
+  <action name="actionFontBigger">
+   <property name="text"><string>Крупнее шрифт</string></property>
+   <property name="shortcut"><string>Ctrl+=</string></property>
+  </action>
+  <action name="actionFontSmaller">
+   <property name="text"><string>Мельче шрифт</string></property>
+   <property name="shortcut"><string>Ctrl+-</string></property>
+  </action>
+  <action name="actionAddExercise">
+   <property name="text"><string>Добавить…</string></property>
+   <property name="shortcut"><string>Ctrl+N</string></property>
+  </action>
+  <action name="actionEditExercise">
+   <property name="text"><string>Изменить…</string></property>
+  </action>
+  <action name="actionRemoveExercise">
+   <property name="text"><string>Удалить</string></property>
+  </action>
+  <action name="actionStatistics">
+   <property name="text"><string>История и поиск…</string></property>
+   <property name="shortcut"><string>Ctrl+H</string></property>
+  </action>
+  <action name="actionProblemChars">
+   <property name="text"><string>Проблемные символы…</string></property>
+  </action>
+  <action name="actionMethod">
+   <property name="text"><string>Методика и формулы</string></property>
+   <property name="shortcut"><string>F1</string></property>
+  </action>
+  <action name="actionAbout">
+   <property name="text"><string>О программе</string></property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>TypingWidget</class>
+   <extends>QWidget</extends>
+   <header>TypingWidget.h</header>
+  </customwidget>
+  <customwidget>
+   <class>VirtualKeyboardWidget</class>
+   <extends>QWidget</extends>
+   <header>VirtualKeyboardWidget.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

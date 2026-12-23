@@ -1,0 +1,4 @@
+# id;login;displayName;role;language;goalWpm;createdAt
+1;student;Ученик;student;ru;30;2026-12-23T08:40:00
+2;teacher;Преподаватель;teacher;fr;40;2026-12-23T08:40:00
+3;alex;Alex;student;en;35;2026-12-23T08:40:00

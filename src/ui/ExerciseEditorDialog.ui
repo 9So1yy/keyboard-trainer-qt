@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ExerciseEditorDialog</class>
+ <widget class="QDialog" name="ExerciseEditorDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>560</width><height>560</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Упражнение</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <layout class="QFormLayout" name="commonForm">
+     <item row="0" column="0">
+      <widget class="QLabel" name="labelType"><property name="text"><string>Тип:</string></property></widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QComboBox" name="comboType"/>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="labelLanguage"><property name="text"><string>Язык:</string></property></widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QComboBox" name="comboLanguage"/>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="labelTitle"><property name="text"><string>Название:</string></property></widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QLineEdit" name="editTitle"><property name="maxLength"><number>80</number></property></widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="labelLevel"><property name="text"><string>Уровень (1–10):</string></property></widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QSpinBox" name="spinLevel">
+       <property name="minimum"><number>1</number></property>
+       <property name="maximum"><number>10</number></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupLesson">
+     <property name="title"><string>Параметры урока</string></property>
+     <layout class="QFormLayout" name="lessonForm">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelCharSet"><property name="text"><string>Набор символов:</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="editCharSet"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelLength"><property name="text"><string>Длина текста, зн.:</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="spinLength">
+        <property name="minimum"><number>20</number></property>
+        <property name="maximum"><number>5000</number></property>
+        <property name="singleStep"><number>10</number></property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="labelMinAccuracy"><property name="text"><string>Порог точности, %:</string></property></widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QDoubleSpinBox" name="spinMinAccuracy">
+        <property name="decimals"><number>1</number></property>
+        <property name="maximum"><double>100.000000000000000</double></property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="labelTopN"><property name="text"><string>Проблемных символов:</string></property></widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QSpinBox" name="spinTopN">
+        <property name="minimum"><number>1</number></property>
+        <property name="maximum"><number>20</number></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupSprint">
+     <property name="title"><string>Параметры спринта</string></property>
+     <layout class="QFormLayout" name="sprintForm">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelTimeLimit"><property name="text"><string>Лимит времени, с:</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QSpinBox" name="spinTimeLimit">
+        <property name="minimum"><number>10</number></property>
+        <property name="maximum"><number>600</number></property>
+        <property name="singleStep"><number>10</number></property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelTargetWpm"><property name="text"><string>Целевая скорость, WPM:</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="spinTargetWpm">
+        <property name="minimum"><number>1</number></property>
+        <property name="maximum"><number>200</number></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupText">
+     <property name="title"><string>Текст</string></property>
+     <layout class="QVBoxLayout" name="textLayout">
+      <item>
+       <widget class="QPlainTextEdit" name="editText"/>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="textButtons">
+        <item>
+         <widget class="QLabel" name="labelTextInfo"><property name="text"><string/></property></widget>
+        </item>
+        <item>
+         <spacer name="textSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="buttonLoadFile"><property name="text"><string>Загрузить из файла…</string></property></widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>accepted()</signal>
+   <receiver>ExerciseEditorDialog</receiver>
+   <slot>accept()</slot>
+  </connection>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>ExerciseEditorDialog</receiver>
+   <slot>reject()</slot>
+  </connection>
+ </connections>
+</ui>
